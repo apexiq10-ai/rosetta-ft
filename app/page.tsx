@@ -1,17 +1,14 @@
-import Argument from "@/src/components/screens/Argument";
-import Cascade from "@/src/components/screens/Cascade";
-import Collisions from "@/src/components/screens/Collisions";
-import MasterNarrative from "@/src/components/screens/MasterNarrative";
-import Pillars from "@/src/components/screens/Pillars";
+import FieldDesk from "@/src/desk/FieldDesk";
+import { scenario } from "@/src/scenario/halden";
+import { validateScenario } from "@/src/scenario/validate";
+
+// Runs at build time (the page is static), so a broken scenario fails
+// `npm run build` instead of reaching the room.
+const errors = validateScenario(scenario);
+if (errors.length > 0) {
+  throw new Error(`Scenario invalid:\n${errors.join("\n")}`);
+}
 
 export default function Home() {
-  return (
-    <main className="h-dvh snap-y snap-proximity overflow-y-auto overscroll-y-none">
-      <MasterNarrative />
-      <Argument />
-      <Pillars />
-      <Collisions />
-      <Cascade />
-    </main>
-  );
+  return <FieldDesk scenario={scenario} />;
 }

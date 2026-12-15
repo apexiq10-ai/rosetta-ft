@@ -1,46 +1,11 @@
 import type { Metadata } from "next";
-import {
-  Archivo,
-  IBM_Plex_Mono,
-  IBM_Plex_Sans,
-  Instrument_Serif,
-} from "next/font/google";
 import "./globals.css";
-import ComplianceFooter from "@/src/components/ComplianceFooter";
-import NavPill from "@/src/components/NavPill";
-import { SourceProvider } from "@/src/components/SourceDrawer";
-import { masterNarrative } from "@/src/content/content";
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
-
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
+import Providers from "@/src/desk/Providers";
+import { scenario } from "@/src/scenario/halden";
 
 export const metadata: Metadata = {
-  title: masterNarrative.eyebrow,
-  description: masterNarrative.subhead,
+  title: `${scenario.app.name}: ${scenario.app.tagline}`,
+  description: `${scenario.company.name}, a composite stablecoin issuer, updates its field messaging after a rule change.`,
   // Unreleased concept work: keep it out of search results rather than
   // relying on the URL staying unknown.
   robots: {
@@ -51,16 +16,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${instrumentSerif.variable} ${archivo.variable} ${plexSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full bg-canvas font-body text-ink">
-        <SourceProvider>
-          {children}
-          <NavPill />
-          <ComplianceFooter />
-        </SourceProvider>
+    <html lang="en">
+      <body>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
